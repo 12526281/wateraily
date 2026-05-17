@@ -7,7 +7,7 @@ export function HowItWorks() {
     <section>
       <h2>So funktioniert Wateraily</h2>
       <ol>
-        <li>Onboarding in 90 Sekunden mit wenigen Angaben zu Tagesablauf und Vorlieben.</li>
+        <li>Trinkmenge direkt auf der Startseite eintragen und Tagesfortschritt sehen.</li>
         <li>Personalisierter Tagesplan (Premium berücksichtigt Wetter und Aktivität).</li>
         <li>Sanfte Push-Erinnerung im Alltag.</li>
       </ol>

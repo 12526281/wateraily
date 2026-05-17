@@ -18,7 +18,7 @@ export default function AboutPage() {
       <h2>Team</h2>
       <p>
         Aktuell sind wir zu fünft in einem Co-Working-Space im 7. Bezirk: zwei App-Entwickler:innen, eine
-        UX-Designerin, ein weiterer Entwickler und unsere Geschäftsführung. Support auf Deutsch und Englisch.
+        UX-Designerin, eine Person für Kundenbetreuung und unsere Geschäftsführung. Support auf Deutsch und Englisch.
       </p>
 
       <h2>Unsere drei Markenformen</h2>
@@ -30,8 +30,8 @@ export default function AboutPage() {
       <h3>1. Wortmarke „Wateraily"</h3>
       <p>
         Reine Wortmarke ohne Logo-Bezug. Schutz für Buchstabenfolge und Schreibweise, unabhängig von Schriftart
-        oder Farbe. Recherche: kein identischer Treffer in den relevanten Klassen bei TMview oder im
-        österreichischen Markenregister.
+        oder Farbe. Projekt-Recherche: kein offensichtlicher identischer Treffer in den relevanten Klassen. Eine
+        verbindliche Markenfreigabe ersetzt diese Recherche nicht.
       </p>
       <p><strong>Nizza-Klassen:</strong></p>
       <ul>
@@ -82,7 +82,7 @@ export default function AboutPage() {
       <ul>
         <li><strong>Wortwahl:</strong> Recherche in TMview, EUIPO eSearch, Madrid Monitor, AT-Markenregister.</li>
         <li><strong>Bildwahl:</strong> Keine Übernahme bekannter Tropfen-/Puls-Kombinationen aus Health-Apps.</li>
-        <li><strong>Farbwahl:</strong> Bewusst kein eingetragener Branchen-Aqua-Ton wie z. B. Tiffany-Blau.</li>
+        <li><strong>Farbwahl:</strong> Eigener, technisch definierter Aqua-Ton; abschließende Kollisionsprüfung vor Anmeldung.</li>
         <li><strong>Positions- &amp; Formwahl:</strong> Keine angelehnten App-Icon-Geometrien etablierter Mitbewerber.</li>
       </ul>
     </article>

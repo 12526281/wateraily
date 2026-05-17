@@ -97,7 +97,7 @@ export default function ImprintPage() {
       <h2>Preisangaben</h2>
       <p>
         Soweit auf dieser Website Preise angeführt werden, verstehen sie sich für Verbraucher:innen als Bruttopreise
-        inklusive Umsatzsteuer. Versandkosten werden, sofern relevant, im Bestellprozess gesondert ausgewiesen.
+        inklusive Umsatzsteuer. Laufzeit, Abrechnung und Kündigung werden im Abo-Prozess angezeigt.
       </p>
 
       <h2>Impressum nach § 24 MedienG</h2>

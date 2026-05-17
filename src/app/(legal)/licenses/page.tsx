@@ -16,7 +16,7 @@ const ASSETS = [
     author: "Unsplash-Fotograf:in (Foto-ID 1571019613454-1cb2f99b2d8b)",
     source: "unsplash.com",
     license: "Unsplash-Lizenz",
-    note: "Lokal als WebP gespeichert.",
+    note: "Lokal als WebP gespeichert; Persönlichkeitsrechte wären vor Produktivbetrieb separat zu prüfen.",
   },
   {
     type: "Schrift",
@@ -157,7 +157,9 @@ export default function LicensesPage() {
       <h2>Hinweise</h2>
       <p>
         Die Unsplash-Lizenz erlaubt die kostenlose Nutzung, auch kommerziell und mit Bearbeitung. Die Quelle wird
-        trotzdem dokumentiert, damit die Herkunft nachvollziehbar bleibt.
+        trotzdem dokumentiert, damit die Herkunft nachvollziehbar bleibt. Abgebildete Marken, Werke oder erkennbare
+        Personen können zusätzliche Rechte berühren und müssten vor einem echten Produktivbetrieb gesondert geprüft
+        werden.
       </p>
       <p>
         Wenn Inhalte Rechte verletzen, genügt eine E-Mail an
