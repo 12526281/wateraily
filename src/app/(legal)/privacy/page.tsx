@@ -1,17 +1,28 @@
 import type { Metadata } from "next";
 import { LEGAL } from "@/content/legal";
 
+type ProcessingItem = {
+  purpose: string;
+  data: string;
+  source?: string;
+  basis: string;
+  interest?: string;
+  storage: string;
+  recipients: string;
+};
+
 export const metadata: Metadata = {
   title: "Datenschutzerklärung",
   description:
     "Datenschutzerklärung für Wateraily nach Art. 13 DSGVO mit Übersicht zu Zwecken, Datenarten, Rechtsgrundlagen und Speicherdauer.",
 };
 
-const PROCESSING = [
+const PROCESSING: ProcessingItem[] = [
   {
     purpose: "Website bereitstellen",
     data: "IP-Adresse, Zeitpunkt, angefragte Seite, Browser- und Geräteinformationen",
     basis: "Art. 6 Abs. 1 lit. f DSGVO",
+    interest: "Sichere, stabile und fehlerfreie Bereitstellung der Website",
     storage: "Server-Logfiles höchstens 14 Tage",
     recipients: "Hosting-Dienstleister",
   },
@@ -19,6 +30,7 @@ const PROCESSING = [
     purpose: "Kontaktanfragen beantworten",
     data: "Name optional, E-Mail-Adresse, Anliegen, Nachrichtentext",
     basis: "Art. 6 Abs. 1 lit. b oder lit. f DSGVO",
+    interest: "Bearbeitung und Dokumentation eingehender Anfragen",
     storage: "Bis zur Erledigung, längstens 6 Monate",
     recipients: "Mail-Dienstleister als Auftragsverarbeiter",
   },
@@ -46,7 +58,8 @@ const PROCESSING = [
   {
     purpose: "Wearable-Anbindung",
     data: "Freigegebene Daten aus Apple Health oder Google Fit, z. B. Aktivitätsdaten",
-    basis: "Ausdrückliche Einwilligung nach Art. 9 Abs. 2 lit. a DSGVO",
+    source: "Aus den von Nutzer:innen aktiv freigegebenen Plattformdaten",
+    basis: "Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO; bei Gesundheitsbezug ausdrücklich Art. 9 Abs. 2 lit. a DSGVO",
     storage: "Nur solange die Verbindung aktiv ist; lokal oder im Cloud-Sync nach Auswahl",
     recipients: "Apple oder Google als Plattformanbieter",
   },
@@ -58,16 +71,24 @@ const PROCESSING = [
     recipients: "Apple Push Notification Service oder Firebase Cloud Messaging",
   },
   {
-    purpose: "Newsletter und Reichweitenmessung",
-    data: "E-Mail-Adresse für Newsletter; Nutzungsdaten für Analytics",
-    basis: "Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 174 TKG 2021",
-    storage: "Bis zum Widerruf der Einwilligung",
-    recipients: "Newsletter- oder Analytics-Dienstleister, erst nach Aktivierung",
+    purpose: "Newsletter versenden",
+    data: "E-Mail-Adresse und Zeitpunkt der Anmeldung",
+    basis: "Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO; für elektronische Werbung zusätzlich § 174 TKG 2021",
+    storage: "Bis zur Abmeldung oder zum Widerruf der Einwilligung",
+    recipients: "Newsletter-Dienstleister, erst nach Aktivierung",
+  },
+  {
+    purpose: "Freiwillige Reichweitenmessung",
+    data: "Nutzungsdaten, Seitenaufrufe, Geräte- und Browserinformationen; nach Möglichkeit gekürzt oder aggregiert",
+    basis: "Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 165 TKG 2021",
+    storage: "Bis zum Widerruf der Einwilligung; Detaildaten nur so kurz wie für die Auswertung erforderlich",
+    recipients: "Analytics-Dienstleister, erst nach Aktivierung",
   },
   {
     purpose: "Browser-Speicher für Zustimmung",
-    data: "Auswahl im Consent-Banner, gespeichert als wateraily_consent_v1",
-    basis: "Technisch notwendige Speicherung nach § 165 TKG 2021",
+    data: "Auswahl und Zeitpunkt im Consent-Banner, gespeichert als wateraily_consent_v1",
+    basis: "Technisch notwendige Speicherung nach § 165 TKG 2021; soweit personenbezogen Art. 6 Abs. 1 lit. f DSGVO",
+    interest: "Nachweis und Umsetzung der gewählten Datenschutz-Einstellungen",
     storage: "Bis zur Löschung im Browser oder erneuten Auswahl",
     recipients: "Keine Übermittlung",
   },
@@ -106,8 +127,15 @@ export default function PrivacyPage() {
         Telefon: <a href={`tel:${LEGAL.phone.replace(/\s+/g, "")}`}>{LEGAL.phone}</a>
       </address>
       <p>
-        Ein:e Datenschutzbeauftragte:r ist derzeit nicht verpflichtend zu bestellen. Datenschutzanfragen gehen direkt
-        an die oben genannte Kontaktadresse.
+        Nach derzeitiger Projektannahme wurde kein:e Datenschutzbeauftragte:r benannt. Datenschutzanfragen gehen
+        direkt an die oben genannte Kontaktadresse.
+      </p>
+
+      <h2>Datenquellen</h2>
+      <p>
+        Daten stammen grundsätzlich von Nutzer:innen selbst oder aus der technischen Nutzung der Website und App.
+        Wearable-Daten werden nur aus Apple Health oder Google Fit übernommen, wenn Nutzer:innen diese Verbindung
+        ausdrücklich freigeben.
       </p>
 
       <h2>Verarbeitungsvorgänge</h2>
@@ -115,12 +143,24 @@ export default function PrivacyPage() {
         <section key={item.purpose} className="privacy-processing">
           <h3>{item.purpose}</h3>
           <dl>
+            {item.source && (
+              <div>
+                <dt>Quelle</dt>
+                <dd>{item.source}</dd>
+              </div>
+            )}
             {PROCESSING_FIELDS.map(([label, key]) => (
               <div key={key}>
                 <dt>{label}</dt>
                 <dd>{item[key]}</dd>
               </div>
             ))}
+            {item.interest && (
+              <div>
+                <dt>Berechtigtes Interesse</dt>
+                <dd>{item.interest}</dd>
+              </div>
+            )}
           </dl>
         </section>
       ))}
@@ -137,6 +177,7 @@ export default function PrivacyPage() {
         <li>Für den Website-Aufruf sind technische Verbindungsdaten erforderlich.</li>
         <li>Für Kontaktanfragen benötigen wir mindestens eine E-Mail-Adresse und eine Nachricht.</li>
         <li>Für Premium-Funktionen benötigen wir Vertrags-, Plan- und Zahlungsinformationen.</li>
+        <li>Newsletter, Reichweitenmessung, Wearable-Anbindung und Cloud-Sync sind freiwillig.</li>
         <li>Gesundheits-, Wearable-, Standort- und Cloud-Sync-Daten sind für Basisfunktionen nicht verpflichtend.</li>
       </ul>
 
@@ -154,8 +195,8 @@ export default function PrivacyPage() {
       <h2>Cookies und lokaler Speicher</h2>
       <p>
         Die Website setzt keine Tracking-Cookies. Dauerhaft gespeichert wird nur die Auswahl im Consent-Banner unter
-        <code> wateraily_consent_v1</code>. Reichweitenmessung oder Newsletter werden erst nach aktiver Einwilligung
-        eingesetzt.
+        <code> wateraily_consent_v1</code>. Reichweitenmessung wird erst nach aktiver Einwilligung eingesetzt.
+        Newsletter werden nur nach gesonderter Anmeldung versendet.
       </p>
 
       <h2>Automatisierte Entscheidungen</h2>

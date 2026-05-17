@@ -40,7 +40,7 @@ export function ConsentBar() {
         </p>
         <label style={{ display: "inline-flex", gap: "0.5rem", alignItems: "center", fontSize: "0.875rem" }}>
           <input type="checkbox" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} />
-          Anonyme Reichweitenmessung erlauben
+          Freiwillige Reichweitenmessung erlauben
         </label>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginTop: "0.75rem" }}>
           <button type="button" onClick={() => save(false)}>Nur notwendige</button>
