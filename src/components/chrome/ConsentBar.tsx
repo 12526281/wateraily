@@ -11,12 +11,28 @@ export function ConsentBar() {
   const [analytics, setAnalytics] = useState(false);
 
   useEffect(() => {
-    try {
-      if (!localStorage.getItem(KEY)) setOpen(true);
-    } catch {
+  try {
+    const stored = localStorage.getItem(KEY);
+
+    if (!stored) {
+      setOpen(true);
+      return;
+    }
+
+    const consent = JSON.parse(stored);
+    const savedAt = new Date(consent.setAt).getTime();
+
+    if (
+      !Number.isFinite(savedAt) ||
+      Date.now() - savedAt >= STORAGE_DURATION
+    ) {
+      localStorage.removeItem(KEY);
       setOpen(true);
     }
-  }, []);
+  } catch {
+    setOpen(true);
+  }
+}, []);
 
   function save(withAnalytics: boolean) {
     try {
@@ -36,7 +52,9 @@ export function ConsentBar() {
       <div className="wrap">
         <p id="consent-title" style={{ fontWeight: 600, margin: 0 }}>Zustimmung zu lokaler Speicherung</p>
         <p style={{ fontSize: "0.875rem", margin: "0.5rem 0" }}>
-          Diese Seite nutzt nur technisch notwendigen Browser-Speicher für deine Auswahl hier.
+          Diese Seite nutzt technisch notwendigen Browser-Speicher
+für deine Auswahl. Deine Einstellungen werden für 180 Tage
+gespeichert. Danach wird deine Zustimmung erneut abgefragt.
           Reichweitenmessung nur bei aktiver Zustimmung (§ 165 TKG 2021). Details: <Link href="/privacy">Datenschutzerklärung</Link>.
         </p>
         <label style={{ display: "inline-flex", gap: "0.5rem", alignItems: "center", fontSize: "0.875rem" }}>
