@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 const KEY = "wateraily_consent_v1";
+const STORAGE_DURATION = 180 * 24 * 60 * 60 * 1000;
 
 export function ConsentBar() {
   const [open, setOpen] = useState(false);
