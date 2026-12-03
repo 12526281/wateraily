@@ -89,7 +89,7 @@ const PROCESSING: ProcessingItem[] = [
     data: "Auswahl und Zeitpunkt im Consent-Banner, gespeichert als wateraily_consent_v1",
     basis: "Technisch notwendige Speicherung nach § 165 TKG 2021; soweit personenbezogen Art. 6 Abs. 1 lit. f DSGVO",
     interest: "Nachweis und Umsetzung der gewählten Datenschutz-Einstellungen",
-    storage: "Bis zur Löschung im Browser oder erneuten Auswahl",
+    storage: "180 Tage ab Auswahl, sofern keine frühere Löschung im Browser erfolgt",
     recipients: "Keine Übermittlung",
   },
 ];
@@ -193,11 +193,19 @@ export default function PrivacyPage() {
       </p>
 
       <h2>Cookies und lokaler Speicher</h2>
-      <p>
-        Die Website setzt keine Tracking-Cookies. Dauerhaft gespeichert wird nur die Auswahl im Consent-Banner unter
-        <code> wateraily_consent_v1</code>. Reichweitenmessung wird erst nach aktiver Einwilligung eingesetzt.
-        Newsletter werden nur nach gesonderter Anmeldung versendet.
-      </p>
+<p>
+  Die Website setzt keine Tracking-Cookies.
+  Die Auswahl im Consent-Banner wird unter
+  <code> wateraily_consent_v1</code> im lokalen
+  Browser-Speicher für 180 Tage gespeichert.
+  Nach Ablauf dieser Frist wird die Auswahl beim
+  nächsten Website-Aufruf gelöscht und die
+  Zustimmung erneut abgefragt.
+  Reichweitenmessung wird erst nach aktiver
+  Einwilligung eingesetzt.
+  Newsletter werden nur nach gesonderter
+  Anmeldung versendet.
+</p>
 
       <h2>Automatisierte Entscheidungen</h2>
       <p>
